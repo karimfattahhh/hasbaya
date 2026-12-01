@@ -1,0 +1,72 @@
+/* The journey's scene inside the WeGuide deck: its own chrome is off, the host deck drives it. */
+#top, #bottom, #menu, #notes, #progress, #branch, #tags { display: none !important; }
+html, body { overflow: hidden; }
+
+/* A classroom reads this from further away than a laptop: the small type is larger here. */
+.kicker { font-size: 17px; }
+.fact { font-size: 20px; padding: 12px 20px 12px 15px; }
+.fact svg, .footnote svg { width: 22px; height: 22px; }
+.footnote { font-size: 21px; color: #55506a; }
+.nameplate { font-size: 19px; padding: 9px 16px 9px 10px; }
+.pinbub .bubble { max-width: 330px; padding: 17px 22px; font-size: 24px; }
+.bubble b { font-size: 14px; margin-bottom: 8px; }
+.home-close .lead { font-size: 34px; }
+.home-close { width: 640px; }
+
+/* the counselor's scene */
+.cn-caption { font-size: 22px; padding: 13px 22px; }
+.cn-caption .dot { width: 11px; height: 11px; }
+.cn-close { width: 600px; }
+.cn-close .lead { font-size: 27px; }
+
+/* cpf-solo (slide 3's last click): Maya alone on a flat ground, the mark glowing behind her, one sentence */
+.bd-cpf { position: absolute; inset: 0; background: #F7F3FB; }
+.cpf-glow { position: absolute; left: 50%; top: 40%; width: 1300px; height: 1300px; transform: translate(-50%, -50%); border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(123,82,255,.42) 0%, rgba(142,107,255,.2) 45%, rgba(142,107,255,0) 100%); opacity: 0; transition: opacity 1.4s ease; }
+.cpf-glow.on { opacity: 1; }
+.cpf-mark { position: absolute; left: 50%; top: 40%; width: 880px; height: 880px; color: #6E41F4; opacity: 0;
+  transform: translate(-50%, -50%) scale(.8) rotate(-12deg); transition: opacity .9s ease, transform 1.4s cubic-bezier(.22,1,.36,1);
+  filter: drop-shadow(0 0 26px rgba(110,65,244,.8)) drop-shadow(0 0 80px rgba(142,107,255,.55)); }
+.cpf-mark svg { width: 100%; height: 100%; fill: currentColor; -webkit-mask-image: radial-gradient(circle at center, #000 40%, transparent 57%); mask-image: radial-gradient(circle at center, #000 40%, transparent 57%); }
+.cpf-mark.on { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(0deg); animation: cpf-pulse 2.8s ease-in-out 1.4s infinite; }
+@keyframes cpf-pulse {
+  0%, 100% { filter: drop-shadow(0 0 24px rgba(110,65,244,.75)) drop-shadow(0 0 70px rgba(142,107,255,.5)); }
+  50% { filter: drop-shadow(0 0 44px rgba(110,65,244,1)) drop-shadow(0 0 140px rgba(142,107,255,.85)); }
+}
+.cpf-ground { position: absolute; left: 50%; top: 70.2%; width: 330px; height: 44px; transform: translate(-50%, -50%); border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(60,30,150,.3), rgba(60,30,150,0)); opacity: 0; transition: opacity 1s ease; }
+.cpf-ground.on { opacity: 1; }
+.cpf-line { position: absolute; left: 50%; top: 74.5%; width: 1500px; margin: 0; text-align: center; text-wrap: balance;
+  font: 700 50px/1.2 var(--font); letter-spacing: -0.025em; color: #1A1530; opacity: 0; transform: translate(-50%, 16px);
+  transition: opacity .8s ease, transform .9s cubic-bezier(.22,1,.36,1); }
+.cpf-line.on { opacity: 1; transform: translate(-50%, 0); }
+.cpf-line b { font-weight: 700; color: #6E41F4; }
+@media (prefers-reduced-motion: reduce) { .cpf-mark.on { animation: none; } }
+
+/* how it fits together */
+.fit-label { grid-template-columns: 42px auto; padding: 15px 22px 15px 15px; }
+.fit-label .fl-n { width: 42px; height: 42px; font-size: 19px; }
+.fit-label span:not(.fl-n) { font-size: 23px; }
+.fit-label em { font-size: 17px; }
+.role { padding: 20px 22px; }
+.role b { font-size: 22px; }
+.role p { font-size: 18.5px; }
+
+/* the city */
+.cstep { font-size: 20px; padding: 11px 18px 11px 11px; }
+.cstep i { width: 32px; height: 32px; font-size: 15px; }
+.cpin { max-width: 300px; padding: 10px 15px; }
+.cpin b { font-size: 16px; }
+.cpin span { font-size: 16.5px; }
+.cpin em { font-size: 13px; }
+.city-foot { font-size: 18px; }
+
+/* cpf-method (slide 7): the method scene's first step, built a part per click */
+.me-head { top: 9vh; }
+.me-head h2 { font-size: 66px; line-height: 1.08; }
+.me-head .kicker { font-size: 17px; }
+.cpf-say { display: inline-block; }
+.me-cols { width: 1560px; bottom: 76px; gap: 56px; }
+.me-col .n { width: 44px; height: 44px; font-size: 19px; margin-bottom: 14px; }
+.me-col b { font-size: 31px; margin-bottom: 10px; }
+.me-col p { max-width: 420px; font-size: 22px; line-height: 1.4; }
